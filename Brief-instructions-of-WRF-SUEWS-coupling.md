@@ -74,7 +74,7 @@ rconfig   real    dt_prev                 derived              max_domains    2.
 
 * registry.suews
 
-Dimensions and variables which should be transferred to SUEWS are collected here:
+This file is created by ourselves. It is consist of dimensions and variables which should be transferred to SUEWS:
 ```
 #<Table>  <Dim>  <Order> <How defined>         <Coord-axis>  <Dimname in Datasets>
 dimspec   nsurf    2     constant=7                  z        num_surf
@@ -108,3 +108,4 @@ state      real     WUDay             i{dimwd}j             misc    -           
 state      real     z0m_in            ij                    misc    1           -           irh    "z0m_in"            "z0m_in"            "m"
 state      real     zdm_in            ij                    misc    1           -           irh    "zdm_in"            "zdm_in"            "m"
 ```
+NOTE: a line "include registry.suews" should be added to Rigistry.EM rather than Rigistry otherwise it will not take effect.
