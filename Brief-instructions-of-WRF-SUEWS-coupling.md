@@ -60,7 +60,7 @@ SUEWS_MODULES = $(patsubst %.f95,%.o,$(SUEWS_FILES))
 module_sf_suews.o: $(SUEWS_MODULES)
 ```
 
-* Registry.EM_COMMON
+* Registry/Registry.EM_COMMON
 
 Now SUEWS serves as the 9th land surface scheme which can be easily selected in namelist.input when running WRF (sf_surface_physics = 9). 
 ```
@@ -72,7 +72,7 @@ Meanwhile, a variable to record the timestep of previous time step used by SUEWS
 rconfig   real    dt_prev                 derived              max_domains    2.      h     "dt_prev"   "TEMPORAL RESOLUTION"      "SECONDS"
 ```
 
-* registry.suews
+* Registry/registry.suews
 
 This file is created by ourselves. It is consist of dimensions and variables which should be transferred to SUEWS:
 ```
