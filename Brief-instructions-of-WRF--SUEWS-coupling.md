@@ -51,7 +51,7 @@ suews_model:
 
 * main/depend.common
 
-The interface subprogram is called module_sf_suews.F and its corresponding object file depends on the SUEWS objects excepts for the main program of SUEWS. The dependencies are added as:
+The interface program is called module_sf_suews.F and its corresponding object file depends on the SUEWS objects excepts for the main program of SUEWS. The dependencies are added as:
 ```
 SUEWS_dir = ./SUEWS
 SUEWS_FILES_f95 = $(wildcard $(SUEWS_dir)/suews*.f95)
