@@ -109,3 +109,5 @@ state      real     z0m_in            ij                    misc    1           
 state      real     zdm_in            ij                    misc    1           -           irh    "zdm_in"            "zdm_in"            "m"
 ```
 NOTE: a line "include registry.suews" should be added to Rigistry.EM rather than Rigistry otherwise it will not take effect.
+
+# WRF codes
