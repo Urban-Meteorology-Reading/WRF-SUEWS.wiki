@@ -74,7 +74,7 @@ rconfig   real    dt_prev                 derived              max_domains    2.
 
 * Registry/registry.suews
 
-This file is created by ourselves. It is consist of dimensions and variables which should be transferred to SUEWS:
+This file is created by ourselves. It consists of dimensions and variables which should be transferred to SUEWS:
 ```
 #<Table>  <Dim>  <Order> <How defined>         <Coord-axis>  <Dimname in Datasets>
 dimspec   nsurf    2     constant=7                  z        num_surf
