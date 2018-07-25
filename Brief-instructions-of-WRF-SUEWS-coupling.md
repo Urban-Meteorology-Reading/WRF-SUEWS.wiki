@@ -1,2 +1,3 @@
-WRFv3.9.1.1 has been coupled with simplified SUEWS recently. Here are major modifications from WRF model itself, and [Ting](https://github.com/sunt05) will give us a detailed introduction of SUEWS afterwards.
+WRFv3.9.1.1 has been coupled with simplified SUEWS recently. Here are major modifications from WRF model itself, and [Ting](https://github.com/sunt05) will give us a detailed introduction of SUEWS afterwards. Since the newly released WRFv4.0 has the same framework as before, it is supposed to be easy to apply these changes to the latest WRF.
 # WRF Software
+In order to compile SUEWS as a native part of WRF, 
