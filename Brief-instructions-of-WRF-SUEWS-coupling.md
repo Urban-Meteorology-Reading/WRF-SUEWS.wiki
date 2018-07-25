@@ -1,0 +1,1 @@
+WRFv3.9.1.1 has been coupled with simplified SUEWS recently. Here are major modifications from WRF model itself, and [Ting](https://github.com/sunt05) will give us a detailed introduction of SUEWS afterwards.
