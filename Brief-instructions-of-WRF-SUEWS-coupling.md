@@ -4,8 +4,9 @@ The directory of SUEWS codes is placed under the **WRFV3/phys**. In order to com
 * arch/postamble_new
 
 SUEWS subdirectory is included in INCLUDE_MODULES in this file then all the .mod files can be utilized by other Fortran programs.
+
 `INCLUDE_MODULES =    $(MODULE_SRCH_FLAG) \
-                     $(ESMF_MOD_INC) $(ESMF_LIB_FLAGS) \
+                      $(ESMF_MOD_INC) $(ESMF_LIB_FLAGS) \
                       -I$(WRF_SRC_ROOT_DIR)/main \
                       -I$(WRF_SRC_ROOT_DIR)/external/io_netcdf \
                       -I$(WRF_SRC_ROOT_DIR)/external/io_int \
@@ -19,7 +20,7 @@ SUEWS subdirectory is included in INCLUDE_MODULES in this file then all the .mod
 
 * phys/Makefile
 
-`$(LIBTARGET) :
+$(LIBTARGET) :
 		if [ $(WRF_NMM_CORE) -eq 1 ] ; then \
                   $(MAKE) $(J) nmm_contrib  ; \
                   $(AR) $(ARFLAGS) ../main/$(LIBWRFLIB) $(MODULES) $(OBJS) \
@@ -33,4 +34,21 @@ SUEWS subdirectory is included in INCLUDE_MODULES in this file then all the .mod
 								$(MODULES) $(OBJS) \
 								$(FIRE_MODULES) \
 								$(DIAGNOSTIC_MODULES_EM)  ; \
-                fi`
+                fi
+
+include ../configure.wrf
+
+nmm_contrib : $(NMM_OBJS) $(NMM_MODULES) $(MODULES) $(OBJS) $(DIAGNOSTIC_MODULES_NMM)
+
+non_nmm : $(MODULES) $(FIRE_MODULES) $(WIND_MODULES) $(OBJS) $(DIAGNOSTIC_MODULES_EM)
+
+suews_model:
+	$(MAKE) -C $(SUEWS_dir) sumin # make SuMin with the `sumin` recipe
+
+* main/depend.common
+
+SUEWS_dir = ./SUEWS
+SUEWS_FILES_f95 = $(wildcard $(SUEWS_dir)/suews*.f95)
+SUEWS_FILES = $(filter-out $(SUEWS_dir)/suews_program.f95, $(SUEWS_FILES_f95))
+SUEWS_MODULES = $(patsubst %.f95,%.o,$(SUEWS_FILES))
+module_sf_suews.o: $(SUEWS_MODULES)
