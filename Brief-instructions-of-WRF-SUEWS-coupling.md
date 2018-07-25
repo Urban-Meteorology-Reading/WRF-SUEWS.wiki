@@ -4,7 +4,6 @@ All the SUEWS codes are stored in SUEWS subdirectory which is placed under the *
 * arch/postamble_new
 
 SUEWS subdirectory is included in INCLUDE_MODULES in this file then all the SUEWS generated .mod files can be utilized by other Fortran programs.
-
 ```
 INCLUDE_MODULES =     $(MODULE_SRCH_FLAG) \
                       $(ESMF_MOD_INC) $(ESMF_LIB_FLAGS) \
@@ -23,7 +22,6 @@ INCLUDE_MODULES =     $(MODULE_SRCH_FLAG) \
 * phys/Makefile
 
 Makefile in WRFV3/phys directory is modified so make can be call recursively under the SUEWS subdirectory.
-
 ```
 $(LIBTARGET) :
 		if [ $(WRF_NMM_CORE) -eq 1 ] ; then \
@@ -54,7 +52,6 @@ suews_model:
 * main/depend.common
 
 The interface subprogram is called module_sf_suews.F and its corresponding object file depends on the SUEWS objects excepts for the main program of SUEWS. The dependencies are added as:
-
 ```
 SUEWS_dir = ./SUEWS
 SUEWS_FILES_f95 = $(wildcard $(SUEWS_dir)/suews*.f95)
@@ -66,7 +63,6 @@ module_sf_suews.o: $(SUEWS_MODULES)
 * Registry.EM_COMMON
 
 Now SUEWS serves as the ninth land surface scheme which can be easily selected in namelist.input when running WRF (sf_surface_physics = 9). 
-
 ```
 package   suewsscheme    sf_surface_physics==9       -             state:LAI_SUEWS,albDecTr_SUEWS,albEveTr_SUEWS,albGrass_SUEWS,DecidCap_SUEWS,porosity_SUEWS,GDD_SUEWS,HDD_SUEWS,state_SUEWS,soilmoist_SUEWS,surf_var_SUEWS,landusef_SUEWS,alb_SUEWS,emis_SUEWS,qn1_av_SUEWS,qn1_s_SUEWS,dqndt_SUEWS,dqnsdt_SUEWS,MeltWaterStore,SnowAlb,WUDay,z0m_in,zdm_in          
 ```
@@ -75,3 +71,4 @@ Meanwhile, a variable to record the timestep of previous time step used by SUEWS
 ```
 rconfig   real    dt_prev                 derived              max_domains    2.      h     "dt_prev"   "TEMPORAL RESOLUTION"      "SECONDS"
 ```
+
