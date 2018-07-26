@@ -3,7 +3,7 @@ After the Nanjing Meeting we decided to couple SUEWS with WRF model directly, ra
 All the SUEWS codes are stored in SUEWS subdirectory which is placed under the **WRFV3/phys**. In order to compile SUEWS as a native part of WRF, the following files are modified or added:
 * arch/postamble_new
 
-SUEWS subdirectory is included in INCLUDE_MODULES in this file then all the SUEWS generated .mod files can be utilized by other Fortran programs.
+SUEWS subdirectory is included in INCLUDE_MODULES in this file then all the SUEWS generated _.mod_ files can be utilized by other Fortran programs.
 ```
 INCLUDE_MODULES =     $(MODULE_SRCH_FLAG) \
                       $(ESMF_MOD_INC) $(ESMF_LIB_FLAGS) \
@@ -51,7 +51,7 @@ suews_model:
 
 * main/depend.common
 
-The interface program is called module_sf_suews.F and its corresponding object file depends on the SUEWS objects excepts for the main program of SUEWS. The dependencies are added as:
+The interface module is called _module_sf_suews.F_ and its corresponding object file depends on the SUEWS objects excepts for the main program of SUEWS. The dependencies are added as:
 ```
 SUEWS_dir = ./SUEWS
 SUEWS_FILES_f95 = $(wildcard $(SUEWS_dir)/suews*.f95)
@@ -111,7 +111,7 @@ state      real     zdm_in            ij                    misc    1           
 NOTE: a line "include registry.suews" should be added to Rigistry.EM rather than Rigistry otherwise it will not take effect.
 
 # WRF codes
-The variables defined in registry.suews are binding to WRF struct-type variable _**grid**_ automatically via Registry so that they can be passed through different modules or subroutines. Four Fortran source code files are involved in the initialization or physics calculation of SUWES. They are:
+The variables defined in _registry.suews_ are binding to WRF struct-type variable _**grid**_ automatically via Registry so that they can be passed through different modules or subroutines. Four Fortran source code files are involved in the initialization or physics calculation of SUWES. They are:
 * dyn_em/start_em.F
 
 Lines 1268-1274 are added:
