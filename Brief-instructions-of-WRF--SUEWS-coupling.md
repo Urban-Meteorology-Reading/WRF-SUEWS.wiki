@@ -111,3 +111,4 @@ state      real     zdm_in            ij                    misc    1           
 NOTE: a line "include registry.suews" should be added to Rigistry.EM rather than Rigistry otherwise it will not take effect.
 
 # WRF codes
+The variables defined in registry.suews are binding to WRF struct-type variable **grid** so that they can be passed through different modules or subroutines. Four Fortran source code files 
