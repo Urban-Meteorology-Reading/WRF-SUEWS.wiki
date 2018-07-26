@@ -176,6 +176,10 @@ Lines 2064-2072 are added:
                 dqndt_SUEWS,dqnsdt_SUEWS,                       &
 ```
 
+Line 2195 is added:
+```
+   USE module_sf_suews
+
 Lines 2313-2321 are added:
 ```
    REAL,OPTIONAL,DIMENSION( : ),INTENT(INOUT)                               :: lu_state
@@ -243,3 +247,37 @@ Lines 580-603 are added:
      &        ,zdm_in=grid%zdm_in                                                   &
 ```
 
+* phys/module_surface_driver.F
+
+Lines 163-186 are added:
+```
+     &          ,year, day_int, hour, minute, second                  & ! add for SUEWS by Zhenkun Li, 5/6/2018
+     &          ,LAI_SUEWS                                            &
+     &          ,albDecTr_SUEWS                                       &
+     &          ,albEveTr_SUEWS                                       &
+     &          ,albGrass_SUEWS                                       &
+     &          ,DecidCap_SUEWS                                       &
+     &          ,porosity_SUEWS                                       &
+     &          ,GDD_SUEWS                                            &
+     &          ,HDD_SUEWS                                            &
+     &          ,state_SUEWS                                          &
+     &          ,soilmoist_SUEWS                                      &
+     &          ,surf_var_SUEWS                                       &
+     &          ,landusef_SUEWS                                       &
+     &          ,alb_SUEWS                                            &
+     &          ,emis_SUEWS                                           &
+     &          ,qn1_av_SUEWS                                         &
+     &          ,qn1_s_SUEWS                                          &
+     &          ,dqndt_SUEWS                                          &
+     &          ,dqnsdt_SUEWS                                         &
+     &          ,MeltWaterStore                                       &
+     &          ,SnowAlb                                              &
+     &          ,WUDay                                                &
+     &          ,z0m_in                                               &
+     &          ,zdm_in                                               &
+```
+
+Line 380 is added:
+```
+   USE module_sf_suews
+```
