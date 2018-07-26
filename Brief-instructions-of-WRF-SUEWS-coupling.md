@@ -1,4 +1,3 @@
-<font color=red size=72>color=gray</font>
 After the Nanjing Meeting we decided to couple SUEWS with WRF model directly, rather than to use other LSM as a carrier. The coupling work has been done based on WRFv3.9.1.1 and simplified SUEWS (SuMin), although it is not faultless at the moment. It is implemented by optimizing the existing SUEWS model and adding an interface between the two. Here are major modifications from WRF model itself, and [Ting](https://github.com/sunt05) might give us a detailed introduction of SUEWS afterwards. Since the newly released WRFv4.0 has the same framework as before, it is supposed to be easy to apply these changes to the latest WRF.
 # WRF Software
 All the SUEWS codes are stored in SUEWS subdirectory which is placed under the **WRFV3/phys**. In order to compile SUEWS as a native part of WRF, the following files are modified or added:
