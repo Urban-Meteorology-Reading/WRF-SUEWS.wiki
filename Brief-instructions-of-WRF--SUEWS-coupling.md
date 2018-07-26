@@ -113,12 +113,101 @@ NOTE: a line "include registry.suews" should be added to Rigistry.EM rather than
 # WRF codes
 The variables defined in registry.suews are binding to WRF struct-type variable **grid** automatically via Registry so that they can be passed through different modules or subroutines. Four Fortran source code files are involved in the initialization or physics calculation of SUWES. They are:
 * dyn_em/start_em.F
+
 Lines 1268-1274 are added:
 ```
-,grid%landusef_SUEWS                                    &
+                      ,grid%landusef_SUEWS                                    &
                       ,grid%alb_SUEWS                                         &
                       ,grid%emis_SUEWS                                        &
                       ,grid%qn1_av_SUEWS                                      &
                       ,grid%qn1_s_SUEWS                                       & 
                       ,grid%dqndt_SUEWS                                       &
-                      ,grid%dqnsdt_SUEWS```
+                      ,grid%dqnsdt_SUEWS
+```
+
+* phys/module_physics_init.F
+
+Lines 215-221 are added:
+```
+                         ,landusef_SUEWS                       &
+                         ,alb_SUEWS                            &
+                         ,emis_SUEWS                           &
+                         ,qn1_av_SUEWS                         &
+                         ,qn1_s_SUEWS                          &
+                         ,dqndt_SUEWS                          &
+                         ,dqnsdt_SUEWS                         &
+
+Lines 405-411 are added:
+```
+  REAL,OPTIONAL,DIMENSION(ims:ime,7,jms:jme),INTENT(INOUT)                 :: landusef_SUEWS
+  REAL,OPTIONAL,DIMENSION(ims:ime,7,jms:jme),INTENT(INOUT)                 :: alb_SUEWS
+  REAL,OPTIONAL,DIMENSION(ims:ime,7,jms:jme),INTENT(INOUT)                 :: emis_SUEWS
+  REAL,OPTIONAL,DIMENSION(ims:ime,jms:jme),INTENT(INOUT)                   :: qn1_av_SUEWS
+  REAL,OPTIONAL,DIMENSION(ims:ime,jms:jme),INTENT(INOUT)                   :: qn1_s_SUEWS
+  REAL,OPTIONAL,DIMENSION(ims:ime,jms:jme),INTENT(INOUT)                   :: dqndt_SUEWS
+  REAL,OPTIONAL,DIMENSION(ims:ime,jms:jme),INTENT(INOUT)                   :: dqnsdt_SUEWS
+```
+
+Lines 1140-1149 are added:
+```
+                lu_state,                                       &
+                julday,                                         &
+                cen_lat,                                        &
+                landusef_SUEWS,                                 &
+                alb_SUEWS,                                      &
+                emis_SUEWS,                                     &
+                qn1_av_SUEWS,                                   &
+                qn1_s_SUEWS,                                    &
+                dqndt_SUEWS,                                    &
+                dqnsdt_SUEWS,                                   &
+```
+
+Lines 2064-2072 are added:
+```
+                lu_state,                                       &
+                julday,                                         &
+                cen_lat,                                        &
+                landusef_SUEWS,                                 &
+                alb_SUEWS,                                      &
+                emis_SUEWS,                                     &
+                qn1_av_SUEWS,                                   &
+                qn1_s_SUEWS,                                    &
+                dqndt_SUEWS,dqnsdt_SUEWS,                       &
+```
+
+Lines 2313-2321 are added:
+```
+   REAL,OPTIONAL,DIMENSION( : ),INTENT(INOUT)                               :: lu_state
+   INTEGER, INTENT(IN)                                                      :: julday
+   REAL, INTENT(IN)                                                         :: cen_lat
+   REAL,OPTIONAL,DIMENSION(ims:ime,7,jms:jme),INTENT(INOUT)                 :: landusef_SUEWS
+   REAL,OPTIONAL,DIMENSION(ims:ime,7,jms:jme),INTENT(INOUT)                 :: alb_SUEWS
+   REAL,OPTIONAL,DIMENSION(ims:ime,7,jms:jme),INTENT(INOUT)                 :: emis_SUEWS
+   REAL,OPTIONAL,DIMENSION(ims:ime,jms:jme),INTENT(INOUT)                   :: qn1_av_SUEWS
+   REAL,OPTIONAL,DIMENSION(ims:ime,jms:jme),INTENT(INOUT)                   :: qn1_s_SUEWS
+   REAL,OPTIONAL,DIMENSION(ims:ime,jms:jme),INTENT(INOUT)                   :: dqndt_SUEWS,dqnsdt_SUEWS
+```
+
+Lines 2732-2762 are added:
+```
+      CASE (SUEWSSCHEME) ! add for SUEWS by Zhenkun Li, 6/6/2018
+           call wrf_debug(100, 'before calling suewsinit')
+
+           CALL suewsinit(                                     &
+                         lu_state,                             &
+                         MMINLU,                               &
+                         julday,                               &
+                         cen_lat,                              &
+                         NLCAT,                                &
+                         landusef,                             &
+                         landusef_SUEWS,                       &
+                         alb_SUEWS,                            &
+                         emis_SUEWS,                           &
+                         qn1_av_SUEWS,                         &
+                         qn1_s_SUEWS,                          &
+                         dqndt_SUEWS,  dqnsdt_SUEWS,           &
+                         restart, allowed_to_read,             &
+                         ids, ide, jds, jde, kds, kde,         &
+                         ims, ime, jms, jme, kms, kme,         &
+                         its, ite, jts, jte, kts, kte          )
+```
