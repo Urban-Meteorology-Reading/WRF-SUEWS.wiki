@@ -136,6 +136,7 @@ Lines 215-221 are added:
                          ,qn1_s_SUEWS                          &
                          ,dqndt_SUEWS                          &
                          ,dqnsdt_SUEWS                         &
+```
 
 Lines 405-411 are added:
 ```
@@ -211,3 +212,34 @@ Lines 2732-2762 are added:
                          ims, ime, jms, jme, kms, kme,         &
                          its, ite, jts, jte, kts, kte          )
 ```
+
+* dyn_em/module_first_rk_step_part1.F
+
+Lines 580-603 are added:
+```
+     &        ,year=yr, day_int=day, hour=hr, minute=minute, second=sec             & 
+     &        ,LAI_SUEWS=grid%LAI_SUEWS                                             & 
+     &        ,albDecTr_SUEWS=grid%albDecTr_SUEWS                                   &
+     &        ,albEveTr_SUEWS=grid%albEveTr_SUEWS                                   &
+     &        ,albGrass_SUEWS=grid%albGrass_SUEWS                                   &
+     &        ,DecidCap_SUEWS=grid%DecidCap_SUEWS                                   &
+     &        ,porosity_SUEWS=grid%porosity_SUEWS                                   &
+     &        ,GDD_SUEWS=grid%GDD_SUEWS                                             &
+     &        ,HDD_SUEWS=grid%HDD_SUEWS                                             &
+     &        ,state_SUEWS=grid%state_SUEWS                                         &
+     &        ,soilmoist_SUEWS=grid%soilmoist_SUEWS                                 &
+     &        ,surf_var_SUEWS=grid%surf_var_SUEWS                                   &
+     &        ,landusef_SUEWS=grid%landusef_SUEWS                                   &
+     &        ,alb_SUEWS=grid%alb_SUEWS                                             &
+     &        ,emis_SUEWS=grid%emis_SUEWS                                           &
+     &        ,qn1_av_SUEWS=grid%qn1_av_SUEWS                                       &
+     &        ,qn1_s_SUEWS=grid%qn1_s_SUEWS                                         &
+     &        ,dqndt_SUEWS=grid%dqndt_SUEWS                                         &
+     &        ,dqnsdt_SUEWS=grid%dqnsdt_SUEWS                                       &
+     &        ,MeltWaterStore=grid%MeltWaterStore                                   &
+     &        ,SnowAlb=grid%SnowAlb                                                 &
+     &        ,WUDay=grid%WUDay                                                     &
+     &        ,z0m_in=grid%z0m_in                                                   &
+     &        ,zdm_in=grid%zdm_in                                                   &
+```
+
