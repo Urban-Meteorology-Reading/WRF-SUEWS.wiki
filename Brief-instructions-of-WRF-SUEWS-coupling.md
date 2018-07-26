@@ -4,7 +4,7 @@ All the SUEWS codes are stored in SUEWS subdirectory which is placed under the *
 * arch/postamble_new
 
 SUEWS subdirectory is included in INCLUDE_MODULES in this file then all the SUEWS generated _.mod_ files can be utilized by other Fortran programs.
-```
+``` make
 INCLUDE_MODULES =     $(MODULE_SRCH_FLAG) \
                       $(ESMF_MOD_INC) $(ESMF_LIB_FLAGS) \
                       -I$(WRF_SRC_ROOT_DIR)/main \
@@ -22,7 +22,7 @@ INCLUDE_MODULES =     $(MODULE_SRCH_FLAG) \
 * phys/Makefile
 
 Makefile in WRFV3/phys directory is modified so make can be call recursively under the SUEWS subdirectory.
-```
+``` make
 $(LIBTARGET) :
 		if [ $(WRF_NMM_CORE) -eq 1 ] ; then \
                   $(MAKE) $(J) nmm_contrib  ; \
@@ -52,7 +52,7 @@ suews_model:
 * main/depend.common
 
 The interface module is called _module_sf_suews.F_ and its corresponding object file depends on the SUEWS objects excepts for the main program of SUEWS. The dependencies are added as:
-```
+``` make
 SUEWS_dir = ./SUEWS
 SUEWS_FILES_f95 = $(wildcard $(SUEWS_dir)/suews*.f95)
 SUEWS_FILES = $(filter-out $(SUEWS_dir)/suews_program.f95, $(SUEWS_FILES_f95))
