@@ -278,7 +278,75 @@ Lines 163-186 are added:
      &          ,zdm_in                                               &
 ```
 
+Line 314 is added:
+```
+                                       ,SUEWSSCHEME               &
+```
+
 Line 380 is added:
 ```
    USE module_sf_suews
+```
+
+Lines 978-1001 are added:
+```
+   INTEGER, OPTIONAL, INTENT(IN )::   year, day_int, hour, minute, second ! add for SUEWS by Zhenkun Li, 6/6/2018
+   REAL,OPTIONAL,DIMENSION(ims:ime,3,jms:jme),INTENT(INOUT)                 :: LAI_SUEWS      !LAI for each veg surface [m2 m-2]
+   REAL,OPTIONAL,DIMENSION(ims:ime,jms:jme),INTENT(INOUT)                   :: albDecTr_SUEWS !Albedo of deciduous trees [-]
+   REAL,OPTIONAL,DIMENSION(ims:ime,jms:jme),INTENT(INOUT)                   :: albEveTr_SUEWS !Albedo of evergreen trees [-]
+   REAL,OPTIONAL,DIMENSION(ims:ime,jms:jme),INTENT(INOUT)                   :: albGrass_SUEWS !Albedo of grass[-]
+   REAL,OPTIONAL,DIMENSION(ims:ime,jms:jme),INTENT(INOUT)                   :: DecidCap_SUEWS !Storage capacity of deciduous trees [mm]
+   REAL,OPTIONAL,DIMENSION(ims:ime,jms:jme),INTENT(INOUT)                   :: porosity_SUEWS !Porosity of deciduous trees [-]
+   REAL,OPTIONAL,DIMENSION(ims:ime,5,jms:jme),INTENT(INOUT)                 :: GDD_SUEWS      !Growing Degree Days (see SUEWS_DailyState.f95)
+   REAL,OPTIONAL,DIMENSION(ims:ime,12,jms:jme),INTENT(INOUT)                :: HDD_SUEWS      !Growing Degree Days (see SUEWS_DailyState.f95)
+   REAL,OPTIONAL,DIMENSION(ims:ime,7,jms:jme),INTENT(INOUT)                 :: state_SUEWS
+   REAL,OPTIONAL,DIMENSION(ims:ime,7,jms:jme),INTENT(INOUT)                 :: soilmoist_SUEWS
+   REAL,OPTIONAL,DIMENSION(ims:ime,7,jms:jme),INTENT(INOUT)                 :: surf_var_SUEWS
+   REAL,OPTIONAL,DIMENSION(ims:ime,7,jms:jme),INTENT(INOUT)                 :: landusef_SUEWS
+   REAL,OPTIONAL,DIMENSION(ims:ime,7,jms:jme),INTENT(INOUT)                 :: alb_SUEWS
+   REAL,OPTIONAL,DIMENSION(ims:ime,7,jms:jme),INTENT(INOUT)                 :: emis_SUEWS
+   REAL,OPTIONAL,DIMENSION(ims:ime,jms:jme),INTENT(INOUT)                   :: qn1_av_SUEWS
+   REAL,OPTIONAL,DIMENSION(ims:ime,jms:jme),INTENT(INOUT)                   :: qn1_s_SUEWS
+   REAL,OPTIONAL,DIMENSION(ims:ime,jms:jme),INTENT(INOUT)                   :: dqndt_SUEWS
+   REAL,OPTIONAL,DIMENSION(ims:ime,jms:jme),INTENT(INOUT)                   :: dqnsdt_SUEWS
+   REAL,OPTIONAL,DIMENSION(ims:ime,7,jms:jme),INTENT(INOUT)                 :: MeltWaterStore
+   REAL,OPTIONAL,DIMENSION(ims:ime,jms:jme),INTENT(INOUT)                   :: SnowAlb
+   REAL,OPTIONAL,DIMENSION(ims:ime,9,jms:jme),INTENT(INOUT)                 :: WUDay
+   REAL,OPTIONAL,DIMENSION(ims:ime,jms:jme),INTENT(INOUT)                   :: z0m_in
+   REAL,OPTIONAL,DIMENSION(ims:ime,jms:jme),INTENT(INOUT)                   :: zdm_in
+```
+
+Lines 2527-2557 are added:
+```
+          CALL suewsdrv(year, day_int, hour, minute, second, xtime, &
+             t_phy, qv_curr, p8w, u_phy, v_phy, dz8w, swdown,      &
+             psfc, rainbl, ht,                                     &
+             hfx, qfx, lh, tsk, qsfc, chklowq,                     &
+             LAI_SUEWS,                                            &
+             albDecTr_SUEWS,                                       &
+             albEveTr_SUEWS,                                       &
+             albGrass_SUEWS,                                       &
+             DecidCap_SUEWS,                                       &
+             porosity_SUEWS,                                       &
+             GDD_SUEWS,                                            &
+             HDD_SUEWS,                                            &
+             state_SUEWS,                                          &
+             soilmoist_SUEWS,                                      &
+             surf_var_SUEWS,                                       &
+             landusef_SUEWS,                                       &
+             alb_SUEWS,                                            &
+             emis_SUEWS,                                           &
+             qn1_av_SUEWS,                                         &
+             qn1_s_SUEWS,                                          &
+             dqndt_SUEWS,                                          &
+             dqnsdt_SUEWS,                                         &
+             MeltWaterStore,                                       &
+             SnowAlb,                                              &
+             WUDay,                                                &
+             z0m_in,                                               &
+             zdm_in,                                               &
+             XLONG, XLAT, DT, DT_PREV, DX,                         &
+             ids,ide, jds,jde, kds,kde,                            &
+             ims,ime, jms,jme, kms,kme,                            &
+             i_start(ij),i_end(ij), j_start(ij),j_end(ij), kts, kte)
 ```
