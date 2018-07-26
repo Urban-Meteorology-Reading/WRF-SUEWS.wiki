@@ -115,7 +115,7 @@ The variables defined in _registry.suews_ are binding to WRF struct-type variabl
 * dyn_em/start_em.F
 
 Lines 1268-1274 are added:
-```
+``` Fortran
                       ,grid%landusef_SUEWS                                    &
                       ,grid%alb_SUEWS                                         &
                       ,grid%emis_SUEWS                                        &
@@ -128,7 +128,7 @@ Lines 1268-1274 are added:
 * phys/module_physics_init.F
 
 Lines 215-221 are added:
-```
+``` Fortran
                          ,landusef_SUEWS                       &
                          ,alb_SUEWS                            &
                          ,emis_SUEWS                           &
@@ -139,7 +139,7 @@ Lines 215-221 are added:
 ```
 
 Lines 405-411 are added:
-```
+``` Fortran
   REAL,OPTIONAL,DIMENSION(ims:ime,7,jms:jme),INTENT(INOUT)                 :: landusef_SUEWS
   REAL,OPTIONAL,DIMENSION(ims:ime,7,jms:jme),INTENT(INOUT)                 :: alb_SUEWS
   REAL,OPTIONAL,DIMENSION(ims:ime,7,jms:jme),INTENT(INOUT)                 :: emis_SUEWS
@@ -150,7 +150,7 @@ Lines 405-411 are added:
 ```
 
 Lines 1140-1149 are added:
-```
+``` Fortran
                 lu_state,                                       &
                 julday,                                         &
                 cen_lat,                                        &
@@ -164,7 +164,7 @@ Lines 1140-1149 are added:
 ```
 
 Lines 2064-2072 are added:
-```
+``` Fortran
                 lu_state,                                       &
                 julday,                                         &
                 cen_lat,                                        &
@@ -177,12 +177,12 @@ Lines 2064-2072 are added:
 ```
 
 Line 2195 is added:
-```
+``` Fortran
    USE module_sf_suews
 ```
 
 Lines 2313-2321 are added:
-```
+``` Fortran
    REAL,OPTIONAL,DIMENSION( : ),INTENT(INOUT)                               :: lu_state
    INTEGER, INTENT(IN)                                                      :: julday
    REAL, INTENT(IN)                                                         :: cen_lat
@@ -195,7 +195,7 @@ Lines 2313-2321 are added:
 ```
 
 Lines 2732-2762 are added:
-```
+``` Fortran
       CASE (SUEWSSCHEME) ! add for SUEWS by Zhenkun Li, 6/6/2018
            call wrf_debug(100, 'before calling suewsinit')
 
@@ -221,7 +221,7 @@ Lines 2732-2762 are added:
 * dyn_em/module_first_rk_step_part1.F
 
 Lines 580-603 are added:
-```
+``` Fortran
      &        ,year=yr, day_int=day, hour=hr, minute=minute, second=sec             &
      &        ,LAI_SUEWS=grid%LAI_SUEWS                                             &
      &        ,albDecTr_SUEWS=grid%albDecTr_SUEWS                                   &
@@ -251,7 +251,7 @@ Lines 580-603 are added:
 * phys/module_surface_driver.F
 
 Lines 163-186 are added:
-```
+``` Fortran
      &          ,year, day_int, hour, minute, second                  & ! add for SUEWS by Zhenkun Li, 5/6/2018
      &          ,LAI_SUEWS                                            &
      &          ,albDecTr_SUEWS                                       &
@@ -279,17 +279,17 @@ Lines 163-186 are added:
 ```
 
 Line 314 and 332 are added:
-```
+``` Fortran
                                        ,SUEWSSCHEME               &
 ```
 
 Line 380 is added:
-```
+``` Fortran
    USE module_sf_suews
 ```
 
 Lines 978-1001 are added:
-```
+``` Fortran
    INTEGER, OPTIONAL, INTENT(IN )::   year, day_int, hour, minute, second ! add for SUEWS by Zhenkun Li, 6/6/2018
    REAL,OPTIONAL,DIMENSION(ims:ime,3,jms:jme),INTENT(INOUT)                 :: LAI_SUEWS      !LAI for each veg surface [m2 m-2]
    REAL,OPTIONAL,DIMENSION(ims:ime,jms:jme),INTENT(INOUT)                   :: albDecTr_SUEWS !Albedo of deciduous trees [-]
@@ -317,7 +317,7 @@ Lines 978-1001 are added:
 ```
 
 Lines 2527-2557 are added:
-```
+``` Fortran
           CALL suewsdrv(year, day_int, hour, minute, second, xtime, &
              t_phy, qv_curr, p8w, u_phy, v_phy, dz8w, swdown,      &
              psfc, rainbl, ht,                                     &
