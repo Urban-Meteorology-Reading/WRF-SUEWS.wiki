@@ -9,7 +9,7 @@ Given the contrast in architecture design between WRF and SUEWS (WRF is class ba
 
 
 ## usage
-The CSLC is exposed to users via the `namelist.suews` files.
+The CSLC is exposed to users via the `namelist.suews` file as a `landuse` section shown below:
 
 ``` fortran
 &landuse
@@ -30,3 +30,13 @@ suews_cat_frac(7, 1:10)     = 1,  1,
 suews_cat_ind(8,  1:10)     = -999, -999
 suews_cat_frac(8, 1:10)     = 1,  1,
 ```
+
+The `landuse` section consists of two types of entries:
+
+1. `suews_cat_ind`: referencing indices to the LULC codes used by the main WRF framework (e.g., MODIS).
+2. `suews_cat_frac`: contributing fractions of corresponding LULCs specified in `suews_cat_ind`.
+
+For instance, in the example above, we use LC 13 of WRF as the basis for LC 1 and 2 of SUEWS by splitting it in halves and distributing it as `paved` and `building` surfaces.
+Another example is `suews_cat_ind(5,  1:10)`, where multiple WRF LCs are aggregated into SUEWS LC 5 and their properties values are averaged to be used by SUEWS.
+
+One caveat/limitation that should be appreciated here is that the number of WRF LC candidates for each SUEWS LC is limited to 10 due to the programming inflexibility (i.e., varying-length arrays are not easy to handle and demand unnecessary work at this stage).
