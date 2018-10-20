@@ -1,7 +1,7 @@
 # Conversion scheme for land cover (CSLC) WRF-SUEWS
 
 ## background
-When coupling SUEWS with WRF, one of noticeable differences/challenges resides in the lands/land cover (LULC) classification: depend ending on the LULC dataset, WRF can use different numbers of LULCs (e.g., USGS with 24 LULCs, MODIS with 20, etc.), whereas [SUEWS has seven types of LCs.](https://suews-docs.readthedocs.io/en/latest/introduction.html).
+When coupling SUEWS with WRF, one of noticeable differences/challenges resides in the lands/land cover (LULC) classification: depend ending on the LULC dataset, WRF can use different numbers of LULCs [(e.g., USGS with 24 LULCs, MODIS with 20, etc.)](http://www2.mmm.ucar.edu/wrf/users/docs/user_guide_V3/users_guide_chap3.htm#_Land_Use_and), whereas [SUEWS has seven types of LCs.](https://suews-docs.readthedocs.io/en/latest/introduction.html).
 The conversion scheme for land covers (CSLC) proposed here (also implemented in the current WRF-SUEWS coupled system) is to reconcile the differences in the LULC scheme and related properties between the WRF framework and SUEWS.
 
 ## implementation
