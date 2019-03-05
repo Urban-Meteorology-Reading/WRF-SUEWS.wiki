@@ -112,7 +112,7 @@ NOTE: a line "include registry.suews" should be added to `Rigistry.EM` rather th
 # WRF code
 The variables defined in _registry.suews_ are binding to WRF struct-type variable _**grid**_ automatically via Registry so that they can be passed through different modules or subroutines. Four Fortran source code files are involved in the initialization or physics calculation of SUWES. They are:
 
-## dyn_em/start_em.F <br><br>
+## dyn_em/start_em.F
 Lines 1268-1274 are added:
 ``` Fortran
                       ,grid%landusef_SUEWS                                    &
@@ -124,7 +124,7 @@ Lines 1268-1274 are added:
                       ,grid%dqnsdt_SUEWS
 ```
 
-## phys/module_physics_init.F <br><br>
+## phys/module_physics_init.F
 Lines 215-221 are added:
 ``` Fortran
                          ,landusef_SUEWS                       &
@@ -245,7 +245,7 @@ Lines 580-603 are added:
      &        ,zdm_in=grid%zdm_in                                                   &
 ```
 
-## phys/module_surface_driver.F <br><br>
+## phys/module_surface_driver.F
 Lines 163-186 are added:
 ``` Fortran
      &          ,year, day_int, hour, minute, second                  & ! add for SUEWS by Zhenkun Li, 5/6/2018
@@ -347,7 +347,7 @@ Lines 2527-2557 are added:
              i_start(ij),i_end(ij), j_start(ij),j_end(ij), kts, kte)
 ```
 
-## phys/module_sf_suews.F <br><br>
+## phys/module_sf_suews.F
 
 It is the interface module created by this project.
 
