@@ -1,7 +1,9 @@
 After the Nanjing Meeting we decided to couple SUEWS with WRF model directly, rather than to use other LSM as a carrier. The coupling work has been done based on WRFv3.9.1.1 and simplified SUEWS (SuMin), although it is not faultless at the moment. It is implemented by optimizing the existing SUEWS model and adding an interface between the two. Here are major modifications from WRF model itself, and [Ting](https://github.com/sunt05) might give us a detailed introduction of SUEWS afterwards. Since the newly released WRFv4.0 has the same framework as before, it is supposed to be easy to apply these changes to the latest WRF.
+
 # WRF Software
 All the SUEWS codes are stored in SUEWS subdirectory which is placed under the **WRFV3/phys**. In order to compile SUEWS as a native part of WRF, the following files are modified or added:
-* arch/postamble_new <br><br>
+
+## arch/postamble_new (TS: deprecated? need to check. might not be necessary)
 SUEWS subdirectory is included in INCLUDE_MODULES in this file then all the SUEWS generated _.mod_ files can be utilized by other Fortran programs.
 ``` make
 INCLUDE_MODULES =     $(MODULE_SRCH_FLAG) \
@@ -18,7 +20,7 @@ INCLUDE_MODULES =     $(MODULE_SRCH_FLAG) \
                       CONFIGURE_RTTOV_INC
 ```
 
-* phys/Makefile <br><br>
+## phys/Makefile (TS: deprecated? need to check. might not be necessary)
 Makefile in WRFV3/phys directory is modified so make can be call recursively under the SUEWS subdirectory.
 ``` make
 $(LIBTARGET) :
@@ -47,7 +49,7 @@ suews_model:
 	$(MAKE) -C $(SUEWS_dir) sumin # make SuMin with the `sumin` recipe
 ```
 
-* main/depend.common <br><br>
+## main/depend.common (TS: deprecated? need to check. might not be necessary)
 The interface module is called _module_sf_suews.F_ and its corresponding object file depends on the SUEWS objects excepts for the main program of SUEWS. The dependencies are added as:
 ``` make
 SUEWS_dir = ./SUEWS
@@ -57,10 +59,10 @@ SUEWS_MODULES = $(patsubst %.f95,%.o,$(SUEWS_FILES))
 module_sf_suews.o: $(SUEWS_MODULES)
 ```
 
-* Registry/Registry.EM_COMMON <br><br>
+## Registry/Registry.EM_COMMON
 Now SUEWS serves as the 9th land surface scheme which can be easily selected in namelist.input when running WRF (sf_surface_physics = 9).
 ```
-package   suewsscheme    sf_surface_physics==9       -             state:LAI_SUEWS,albDecTr_SUEWS,albEveTr_SUEWS,albGrass_SUEWS,DecidCap_SUEWS,porosity_SUEWS,GDD_SUEWS,HDD_SUEWS,state_SUEWS,soilmoist_SUEWS,surf_var_SUEWS,landusef_SUEWS,alb_SUEWS,emis_SUEWS,qn1_av_SUEWS,qn1_s_SUEWS,dqndt_SUEWS,dqnsdt_SUEWS,MeltWaterStore,SnowAlb,WUDay,z0m_in,zdm_in          
+package   suewsscheme    sf_surface_physics==9       -             state:LAI_SUEWS,albDecTr_SUEWS,albEveTr_SUEWS,albGrass_SUEWS,DecidCap_SUEWS,porosity_SUEWS,GDD_SUEWS,HDD_SUEWS,state_SUEWS,soilmoist_SUEWS,surf_var_SUEWS,landusef_SUEWS,alb_SUEWS,emis_SUEWS,qn1_av_SUEWS,qn1_s_SUEWS,dqndt_SUEWS,dqnsdt_SUEWS,MeltWaterStore,SnowAlb,WUDay,z0m_in,zdm_in
 ```
 
 Meanwhile, a variable to record the timestep of previous time step used by SUEWS is defined:
@@ -68,8 +70,9 @@ Meanwhile, a variable to record the timestep of previous time step used by SUEWS
 rconfig   real    dt_prev                 derived              max_domains    2.      h     "dt_prev"   "TEMPORAL RESOLUTION"      "SECONDS"
 ```
 
-* Registry/registry.suews <br><br>
-This file is created by ourselves. It consists of dimensions and variables which should be transferred to SUEWS:
+## Registry/registry.suews
+This file is created by this project. It consists of dimensions and variables which should be transferred to SUEWS:
+
 ```
 #<Table>  <Dim>  <Order> <How defined>         <Coord-axis>  <Dimname in Datasets>
 dimspec   nsurf    2     constant=7                  z        num_surf
@@ -103,11 +106,13 @@ state      real     WUDay             i{dimwd}j             misc    -           
 state      real     z0m_in            ij                    misc    1           -           irh    "z0m_in"            "z0m_in"            "m"
 state      real     zdm_in            ij                    misc    1           -           irh    "zdm_in"            "zdm_in"            "m"
 ```
-NOTE: a line "include registry.suews" should be added to Rigistry.EM rather than Rigistry otherwise it will not take effect.
 
-# WRF codes
+NOTE: a line "include registry.suews" should be added to `Rigistry.EM` rather than `Rigistry` otherwise it will not take effect.
+
+# WRF code
 The variables defined in _registry.suews_ are binding to WRF struct-type variable _**grid**_ automatically via Registry so that they can be passed through different modules or subroutines. Four Fortran source code files are involved in the initialization or physics calculation of SUWES. They are:
-* dyn_em/start_em.F <br><br>
+
+## dyn_em/start_em.F <br><br>
 Lines 1268-1274 are added:
 ``` Fortran
                       ,grid%landusef_SUEWS                                    &
@@ -119,7 +124,7 @@ Lines 1268-1274 are added:
                       ,grid%dqnsdt_SUEWS
 ```
 
-* phys/module_physics_init.F <br><br>
+## phys/module_physics_init.F <br><br>
 Lines 215-221 are added:
 ``` Fortran
                          ,landusef_SUEWS                       &
@@ -211,7 +216,7 @@ Lines 2732-2762 are added:
                          its, ite, jts, jte, kts, kte          )
 ```
 
-* dyn_em/module_first_rk_step_part1.F <br><br>
+## dyn_em/module_first_rk_step_part1.F
 Lines 580-603 are added:
 ``` Fortran
      &        ,year=yr, day_int=day, hour=hr, minute=minute, second=sec             &
@@ -240,7 +245,7 @@ Lines 580-603 are added:
      &        ,zdm_in=grid%zdm_in                                                   &
 ```
 
-* phys/module_surface_driver.F <br><br>
+## phys/module_surface_driver.F <br><br>
 Lines 163-186 are added:
 ``` Fortran
      &          ,year, day_int, hour, minute, second                  & ! add for SUEWS by Zhenkun Li, 5/6/2018
@@ -342,5 +347,16 @@ Lines 2527-2557 are added:
              i_start(ij),i_end(ij), j_start(ij),j_end(ij), kts, kte)
 ```
 
-* phys/module_sf_suews.F <br><br>
-It is the interface module created on our own. See the file for details.
+## phys/module_sf_suews.F <br><br>
+
+It is the interface module created by this project.
+
+This file can be generated by using [`gen_suewsdrv.py` under `Fortran-processor`]('../Fortran-processor/gen_suewsdrv.py'):
+``` shell
+# assume you are at the root of this project dir
+cd Fortran-processor
+python gen_suewsdrv.py
+```
+`module_sf_suewsdrv.F` will be generated under `Fortran-processor`
+
+See the `gen_suewsdrv.py` for details.
