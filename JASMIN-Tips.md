@@ -9,4 +9,5 @@ If you see a `Segmentation fault error` after a short time of running wrf.exe, t
 ```bash
 ulimit -s unlimited
 ```
-see: https://github.com/Urban-Meteorology-Reading/WRF-SUEWS/issues/23#issue-418695710
+
+see: [GH23](../../issues/23#issue-418695710)
