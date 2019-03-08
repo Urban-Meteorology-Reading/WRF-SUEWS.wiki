@@ -10,4 +10,4 @@ If you see a `Segmentation fault error` after a short time of running wrf.exe, t
 ulimit -s unlimited
 ```
 
-see: [GH23](../../issues/23#issue-418695710)
+Ref: [GH23](../../issues/23#issue-418695710)
