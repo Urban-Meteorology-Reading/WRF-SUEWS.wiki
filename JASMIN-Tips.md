@@ -1,6 +1,7 @@
 # JASMIN Tips
 
 This page collects tips for using JAMSIN cluster.
+General docs of JASMIN can be found here: https://help.jasmin.ac.uk
 
 ### Q: Runing WRF: `Stack memory problem`
 
