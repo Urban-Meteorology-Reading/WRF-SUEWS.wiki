@@ -13,6 +13,7 @@ ulimit -s unlimited
 ```
 Ref: [GH23](../../issues/23#issue-418695710)
 
+---
 
 ### Q: What does a sample `bsub` script look like?
 The following script will submit your job to queue `par-multi ` and ask for `120` cores (i.e, `-n`) for a task no longer than 8.5 hrs (i.e., `-W`).
