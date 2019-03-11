@@ -383,3 +383,7 @@ python gen_suewsdrv.py
 `module_sf_suewsdrv.F` will be generated under `Fortran-processor`
 
 See the `gen_suewsdrv.py` for details.
+
+## phys/Makefile
+`module_sf_suews.o` should be added in the list of Modules in the phys\Makefile
+
