@@ -312,6 +312,29 @@ Lines 978-1001 are added:
    REAL,OPTIONAL,DIMENSION(ims:ime,jms:jme),INTENT(INOUT)                   :: zdm_in
 ```
 
+Lines 2501-2518 are added:
+``` Fortran
+     CASE (SUEWSSCHEME) ! add for SUEWS by Zhenkun Li, 6/6/2018
+
+       IF (PRESENT(qv_curr)                            .AND.    &
+           PRESENT(capg)        .AND.    &
+                                                      .TRUE. ) THEN
+           DO j=j_start(ij),j_end(ij)
+           DO i=i_start(ij),i_end(ij)
+     !          CQS2 ACCOUNTS FOR MAVAIL FOR SFCDIAGS 2M Q
+              CQS2(I,J)= CQS2(I,J)*MAVAIL(I,J)
+           ENDDO
+           ENDDO
+
+           IF ( FRACTIONAL_SEAICE == 1 ) THEN
+              CALL wrf_error_fatal('SUEWS scheme cannot be used with fractional seaice')
+           ENDIF
+
+WRITE( message,* ) ' calling suewsdrv',sf_surface_physics
+call wrf_debug(100, message)
+
+```
+
 Lines 2527-2557 are added:
 ``` Fortran
           CALL suewsdrv(year, day_int, hour, minute, second, xtime, &
