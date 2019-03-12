@@ -217,6 +217,12 @@ Lines 2732-2762 are added:
 ```
 
 ## dyn_em/module_first_rk_step_part1.F
+
+Lines 456 is added
+``` Fortran
+     &        ,CT=grid%ct , DT=grid%dt, DT_prev=grid%dt_prev ,DX=grid%dx            &
+```
+
 Lines 580-603 are added:
 ``` Fortran
      &        ,year=yr, day_int=day, hour=hr, minute=minute, second=sec             &
@@ -246,9 +252,14 @@ Lines 580-603 are added:
 ```
 
 ## phys/module_surface_driver.F
+Lines 10 is added
+``` Fortran
+     &          ,chklowq,dt,dt_prev,dx,dz8w,dzs,glw                           &
+```
+
 Lines 163-186 are added:
 ``` Fortran
-     &          ,year, day_int, hour, minute, second                  & ! add for SUEWS by Zhenkun Li, 5/6/2018
+     &          ,year, day_int, hour, minute, second                  &
      &          ,LAI_SUEWS                                            &
      &          ,albDecTr_SUEWS                                       &
      &          ,albEveTr_SUEWS                                       &
@@ -282,6 +293,10 @@ Line 314 and 332 are added:
 Line 380 is added:
 ``` Fortran
    USE module_sf_suews
+```
+Line 856 is added
+``` Fortran
+   REAL, INTENT(IN )::   DT_PREV
 ```
 
 Lines 978-1001 are added:
@@ -384,6 +399,9 @@ python gen_suewsdrv.py
 
 See the `gen_suewsdrv.py` for details.
 
+## phys/
+`module_sf_suews.F` and `module_sf_suewsdrv.F` should be copied to `phys/`
+
 ## phys/Makefile
-`module_sf_suews.o` should be added in the list of Modules in the phys\Makefile
+`module_sf_suews.o` and `module_sf_suewsdrv.o` should be added in the list of Modules in the phys\Makefile
 
