@@ -112,6 +112,13 @@ NOTE: a line "include registry.suews" should be added to `Rigistry.EM` rather th
 # WRF code
 The variables defined in _registry.suews_ are binding to WRF struct-type variable _**grid**_ automatically via Registry so that they can be passed through different modules or subroutines. Four Fortran source code files are involved in the initialization or physics calculation of SUWES. They are:
 
+## share/module_check_a_mundo.F
+Lines 2243 and 2244 are added
+``` Fortran
+      ELSE IF (   model_config_rec % sf_surface_physics(1) .EQ. SUEWSSCHEME   ) THEN
+         model_config_rec % num_soil_layers = 5
+``` 
+
 ## dyn_em/start_em.F
 Lines 1268-1274 are added:
 ``` Fortran
