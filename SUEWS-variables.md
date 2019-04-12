@@ -1,0 +1,1 @@
+### For explanations of SUEWS variable, please refer to [here](https://supy.readthedocs.io/en/latest/data-structure/df_state.html)
